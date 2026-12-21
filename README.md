@@ -11,7 +11,8 @@
 <p align="center">
   <a href="../../releases/latest"><strong>Download for Windows</strong></a> ·
   <a href="https://vvagents.xyz">vvagents.xyz</a> ·
-  <a href="https://vvagents.xyz/desktop">Product page</a>
+  <a href="https://vvagents.xyz/desktop">Product page</a> ·
+  <a href="https://x.com/vvagents">@vvagents</a>
 </p>
 
 <p align="center">
