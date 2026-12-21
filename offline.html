@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>vv</title>
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; font-family: 'Segoe UI', system-ui, sans-serif; overflow: hidden; user-select: none; }
+  .card { position: fixed; left: 10px; right: 10px; bottom: 10px; background: #fff; color: #1D1B45; border-radius: 24px; padding: 22px 20px 20px; text-align: center; box-shadow: 0 18px 44px -18px rgba(29,27,69,.6); border: 1.5px solid rgba(29,27,69,.12); }
+  svg { width: 46px; display: block; margin: 0 auto 12px; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  p { margin: 0 0 16px; color: #57557F; font-size: 14px; line-height: 1.45; }
+  button { width: 100%; border: 0; border-radius: 999px; padding: 11px; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; background: #1D1B45; color: #EEEDF8; }
+  button.q { background: transparent; color: #57557F; margin-top: 6px; }
+  button:focus-visible { outline: 2px solid #8A5CF6; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <svg viewBox="0 0 76 44" fill="none" aria-hidden="true"><path d="M7 8 L19 36 L31 8 M45 8 L57 36 L69 8" stroke="#1D1B45" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h1>Can’t reach vv</h1>
+  <p>Check your internet connection. vv tries again on its own every 30 seconds.</p>
+  <button id="retry" type="button">Try again</button>
+  <button class="q" id="quit" type="button">Quit</button>
+</div>
+<script>
+  const o = window.vvOffline;
+  document.getElementById('retry').onclick = () => o && o.retry();
+  document.getElementById('quit').onclick = () => o && o.quit();
+  // the card catches clicks, empty space passes through
+  window.addEventListener('mousemove', e => { if (o) o.ignore(!document.getElementById('card').contains(e.target)); });
+  setInterval(() => { if (navigator.onLine && o) o.retry(); }, 30000);
+</script>
+</body>
+</html>
